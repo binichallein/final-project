@@ -1,0 +1,1 @@
+1	SIMPLE	o	None	ALL	None	None	None	None	40200	6.67	Using where; Using filesort

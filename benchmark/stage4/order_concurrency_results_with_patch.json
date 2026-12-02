@@ -1,0 +1,79 @@
+{
+  "measured_at": "2026-11-28T00:04:07",
+  "depot_id": 2,
+  "item_a": 101,
+  "item_b": 205,
+  "tests": {
+    "T1_oversell": {
+      "setup": "stock(A)=5; 20 concurrent orders x 1 unit",
+      "status_counts": {
+        "201": 5,
+        "409": 15
+      },
+      "orders_inserted": 5,
+      "final_stock_a": 0,
+      "expected": "201 x5, 409 x15, stock 0",
+      "passed": true
+    },
+    "T2_lock_order": {
+      "setup": "stock(A)=stock(B)=100; 20 orders [A,B] + 20 orders [B,A], concurrent",
+      "status_counts": {
+        "201": 40
+      },
+      "orders_inserted": 40,
+      "lines_inserted": 80,
+      "final_stock_a": 60,
+      "final_stock_b": 60,
+      "expected": "201 x40, stock 60 / 60, no 5xx",
+      "passed": true
+    },
+    "T3_idempotent_replay": {
+      "setup": "same Idempotency-Key, two sequential requests",
+      "responses": [
+        [
+          201,
+          {
+            "order_id": 400102,
+            "buyer_id": 7,
+            "fulfilled_by": 2,
+            "lines": 1
+          }
+        ],
+        [
+          201,
+          {
+            "order_id": 400102,
+            "buyer_id": 7,
+            "fulfilled_by": 2,
+            "lines": 1
+          }
+        ]
+      ],
+      "orders_inserted": 1,
+      "expected": "same order_id, 1 order",
+      "passed": true
+    },
+    "T4_idempotent_concurrent": {
+      "setup": "same Idempotency-Key, 10 concurrent requests",
+      "status_counts": {
+        "201": 10
+      },
+      "distinct_order_ids": 1,
+      "orders_inserted": 1,
+      "expected": "1 order",
+      "passed": true
+    },
+    "T5_atomic_rollback": {
+      "setup": "stock(A)=100, stock(B)=0; one order [A, B]",
+      "response": [
+        409,
+        "{\"detail\":\"item 205 insufficient: 0\"}"
+      ],
+      "orders_inserted": 0,
+      "lines_inserted": 0,
+      "final_stock_a": 100,
+      "expected": "409, nothing inserted, stock(A) still 100",
+      "passed": true
+    }
+  }
+}

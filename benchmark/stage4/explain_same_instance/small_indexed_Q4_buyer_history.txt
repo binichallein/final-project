@@ -1,0 +1,1 @@
+1	SIMPLE	o	None	ref	ix_orders_buyer_time	ix_orders_buyer_time	4	const	7	100.0	Backward index scan

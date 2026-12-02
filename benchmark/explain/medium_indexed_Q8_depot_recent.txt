@@ -1,0 +1,1 @@
+1	SIMPLE	o	None	range	ix_orders_depot_time	ix_orders_depot_time	9	None	208	100.0	Using index condition

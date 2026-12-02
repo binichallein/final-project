@@ -1,0 +1,2 @@
+1	SIMPLE	i	None	ALL	PRIMARY	None	None	None	5055	100.0	Using temporary; Using filesort
+1	SIMPLE	l	None	ref	ix_lines_item_cover	ix_lines_item_cover	4	depot_sales.i.item_id	19	100.0	Using index

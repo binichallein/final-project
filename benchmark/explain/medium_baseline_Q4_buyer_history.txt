@@ -1,0 +1,1 @@
+1	SIMPLE	o	None	ref	fk_orders_buyer	fk_orders_buyer	4	const	4	100.0	Using index condition; Using filesort

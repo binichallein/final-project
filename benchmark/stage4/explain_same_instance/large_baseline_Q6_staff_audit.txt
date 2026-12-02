@@ -1,0 +1,1 @@
+1	SIMPLE	session_audit	None	ref	fk_audit_staff	fk_audit_staff	4	const	60	33.33	Using where; Using filesort

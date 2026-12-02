@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 460" width="900" height="460" font-family="Arial, sans-serif">
+<rect width="900" height="460" fill="#ffffff"/>
+<text x="80" y="32" font-size="18" fill="#111827">Indexed latency by data scale (log10 ms)</text>
+<text x="80" y="50" font-size="12" fill="#6b7280">Source: results.csv; median of 5 runs after 1 warm-up</text>
+<line x1="80" y1="372.2" x2="860" y2="372.2" stroke="#e5e7eb" stroke-width="1"/>
+<text x="68" y="376.2" font-size="11" fill="#6b7280" text-anchor="end">10^0</text>
+<line x1="80" y1="283.0" x2="860" y2="283.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="68" y="287.0" font-size="11" fill="#6b7280" text-anchor="end">10^1</text>
+<line x1="80" y1="193.8" x2="860" y2="193.8" stroke="#e5e7eb" stroke-width="1"/>
+<text x="68" y="197.8" font-size="11" fill="#6b7280" text-anchor="end">10^2</text>
+<line x1="80" y1="104.6" x2="860" y2="104.6" stroke="#e5e7eb" stroke-width="1"/>
+<text x="68" y="108.6" font-size="11" fill="#6b7280" text-anchor="end">10^3</text>
+<line x1="80.0" y1="60" x2="80.0" y2="390" stroke="#f3f4f6" stroke-width="1"/>
+<text x="80.0" y="412" font-size="13" fill="#374151" text-anchor="middle">1万行</text>
+<line x1="470.0" y1="60" x2="470.0" y2="390" stroke="#f3f4f6" stroke-width="1"/>
+<text x="470.0" y="412" font-size="13" fill="#374151" text-anchor="middle">10万行</text>
+<line x1="860.0" y1="60" x2="860.0" y2="390" stroke="#f3f4f6" stroke-width="1"/>
+<text x="860.0" y="412" font-size="13" fill="#374151" text-anchor="middle">100万行</text>
+<circle cx="80.0" cy="295.9" r="4" fill="#2563eb"/>
+<circle cx="470.0" cy="199.2" r="4" fill="#2563eb"/>
+<circle cx="860.0" cy="98.5" r="4" fill="#2563eb"/>
+<polyline points="80.0,295.9 470.0,199.2 860.0,98.5" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+<circle cx="80.0" cy="266.1" r="4" fill="#dc2626"/>
+<circle cx="470.0" cy="177.9" r="4" fill="#dc2626"/>
+<circle cx="860.0" cy="88.2" r="4" fill="#dc2626"/>
+<polyline points="80.0,266.1 470.0,177.9 860.0,88.2" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+<circle cx="80.0" cy="425.9" r="4" fill="#059669"/>
+<circle cx="470.0" cy="400.6" r="4" fill="#059669"/>
+<circle cx="860.0" cy="405.8" r="4" fill="#059669"/>
+<polyline points="80.0,425.9 470.0,400.6 860.0,405.8" fill="none" stroke="#059669" stroke-width="2.5"/>
+<circle cx="80.0" cy="421.5" r="4" fill="#7c3aed"/>
+<circle cx="470.0" cy="406.7" r="4" fill="#7c3aed"/>
+<circle cx="860.0" cy="409.6" r="4" fill="#7c3aed"/>
+<polyline points="80.0,421.5 470.0,406.7 860.0,409.6" fill="none" stroke="#7c3aed" stroke-width="2.5"/>
+<line x1="670" y1="70" x2="700" y2="70" stroke="#2563eb" stroke-width="2.5"/>
+<text x="710" y="74" font-size="12" fill="#374151">Q1</text>
+<line x1="670" y1="92" x2="700" y2="92" stroke="#dc2626" stroke-width="2.5"/>
+<text x="710" y="96" font-size="12" fill="#374151">Q3</text>
+<line x1="670" y1="114" x2="700" y2="114" stroke="#059669" stroke-width="2.5"/>
+<text x="710" y="118" font-size="12" fill="#374151">Q7</text>
+<line x1="670" y1="136" x2="700" y2="136" stroke="#7c3aed" stroke-width="2.5"/>
+<text x="710" y="140" font-size="12" fill="#374151">Q8</text>
+<text x="80" y="436" font-size="11" fill="#6b7280">Note: log scale. Lower is better. Not API-layer measurement.</text>
+</svg>

@@ -1,0 +1,1 @@
+1	SIMPLE	o	None	ref	fk_orders_depot	fk_orders_depot	4	const	960	33.33	Using where; Using filesort

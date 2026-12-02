@@ -1,0 +1,25 @@
+bad_line_total
+0
+bad_qty
+0
+negative_stock
+0
+time_travel_orders
+0
+dup_lines
+0
+orphan_lines
+0
+untrimmed_names
+0
+tbl	n
+depots	4
+staff_accounts	12
+session_audit	300
+vendors	60
+item_categories	12
+buyers	800
+items	1000
+stock_levels	1270
+sale_orders	4000
+sale_lines	10000

@@ -1,0 +1,40 @@
+--- a/backend/app/service.py
++++ b/backend/app/service.py
+@@ -21,6 +21,7 @@
+ 
+ # 幂等键存储：第二步用内存实现，部署时替换为 Redis（见 docs/事务边界与并发控制方案.md）
+ _IDEMPOTENCY: Dict[str, Dict[str, Any]] = {}
++_IN_FLIGHT: Dict[str, threading.Event] = {}
+ _IDEMPOTENCY_LOCK = threading.Lock()
+ 
+ EXPLAIN_TARGETS = {
+@@ -115,10 +116,26 @@
+         normalized[item_id] = normalized.get(item_id, 0) + qty
+ 
+     if idempotency_key:
+-        with _IDEMPOTENCY_LOCK:
+-            if idempotency_key in _IDEMPOTENCY:
+-                return dict(_IDEMPOTENCY[idempotency_key])
++        # 先占键再进事务：同键并发请求等待第一笔结束后直接复用其结果，不再各自落库
++        while True:
++            with _IDEMPOTENCY_LOCK:
++                if idempotency_key in _IDEMPOTENCY:
++                    return dict(_IDEMPOTENCY[idempotency_key])
++                pending = _IN_FLIGHT.get(idempotency_key)
++                if pending is None:
++                    _IN_FLIGHT[idempotency_key] = threading.Event()
++                    break
++            pending.wait(timeout=30)
++    try:
++        return _create_order_tx(buyer_id, fulfilled_by, normalized, idempotency_key)
++    finally:
++        if idempotency_key:
++            with _IDEMPOTENCY_LOCK:
++                _IN_FLIGHT.pop(idempotency_key).set()
+ 
++
++def _create_order_tx(buyer_id: int, fulfilled_by: int, normalized: Dict[int, int],
++                     idempotency_key: str | None) -> Dict[str, Any]:
+     with write_tx() as conn:
+         with conn.cursor() as cur:
+             prices: Dict[int, Any] = {}

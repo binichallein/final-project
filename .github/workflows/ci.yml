@@ -1,0 +1,31 @@
+name: static-check
+
+on:
+  push:
+    branches: [main, 'db/**', 'backend/**', 'frontend/**', 'docs/**']
+  pull_request:
+
+jobs:
+  static-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Syntax check
+        run: |
+          python -m compileall -q backend/app backend/scripts backend/tests benchmark/derive_metrics.py benchmark/stage4
+      - name: Static structure tests
+        run: |
+          python backend/tests/test_static.py -v
+      - name: SQL placeholder regression
+        run: |
+          python backend/tests/test_sql_placeholders.py -v
+      - name: Frontend static tests
+        run: |
+          python frontend/tests/test_frontend_static.py -v
+      - name: Derived metrics reproducible
+        run: |
+          python benchmark/derive_metrics.py
+          git diff --exit-code -- benchmark/derived_latency_throughput.csv benchmark/scale_curves.svg

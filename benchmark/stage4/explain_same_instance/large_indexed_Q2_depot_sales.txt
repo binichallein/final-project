@@ -1,0 +1,2 @@
+1	SIMPLE	o	None	range	PRIMARY,ix_orders_state_time,ix_orders_depot_time	ix_orders_depot_time	9	None	73720	50.0	Using index condition; Using where
+1	SIMPLE	l	None	ref	uq_line_order_item	uq_line_order_item	8	depot_sales.o.order_id	2	100.0	None

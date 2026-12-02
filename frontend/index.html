@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Depot Sales 控制台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div>
+        <strong>Depot Sales</strong>
+        <small>多仓库存与销售</small>
+      </div>
+    </div>
+    <nav aria-label="页面">
+      <a href="#sales" data-view="sales">销售</a>
+      <a href="#items" data-view="items">商品</a>
+      <a href="#orders" data-view="orders">订单</a>
+      <a href="#stock" data-view="stock">库存</a>
+      <a href="#checkout" data-view="checkout">下单</a>
+      <a href="#audit" data-view="audit">登录审计</a>
+      <a href="#perf" data-view="perf">索引对比</a>
+    </nav>
+    <p class="rail-note">前端只通过 HTTP 调用后端 API，不连接数据库。</p>
+  </aside>
+
+  <div class="main">
+    <header class="conn">
+      <form id="conn-form" class="conn-form">
+        <label for="base-url">API 地址</label>
+        <input id="base-url" type="url" spellcheck="false" autocomplete="off">
+        <button type="submit">连接</button>
+      </form>
+      <div id="conn-status" class="conn-status" data-state="idle" role="status">未连接</div>
+    </header>
+    <div id="mock-banner" class="mock-banner" hidden>
+      当前连接的是联调替身（mock），页面数据是固定样例，不能写进报告或用于性能结论。
+    </div>
+
+    <!-- 销售 -->
+    <section id="view-sales" class="view" data-title="销售">
+      <h1>销售</h1>
+      <p class="lede">只统计已成交订单（paid / shipped / closed），金额取下单时点的成交价。</p>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>月度销售额</h2>
+          <form class="q-form" data-query="Q1">
+            <label>起始时间 <input type="datetime-local" name="start_date" value="2026-05-01T00:00"></label>
+            <button type="submit">查询</button>
+          </form>
+        </div>
+        <div class="result" data-result="Q1"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>单仓销售汇总</h2>
+          <form class="q-form" data-query="Q2">
+            <label>仓库 ID <input type="number" name="depot_id" min="1" value="2" required></label>
+            <label>起始时间 <input type="datetime-local" name="start_date" value="2026-05-01T00:00"></label>
+            <button type="submit">查询</button>
+          </form>
+        </div>
+        <div class="result" data-result="Q2"></div>
+      </div>
+    </section>
+
+    <!-- 商品 -->
+    <section id="view-items" class="view" data-title="商品" hidden>
+      <h1>商品</h1>
+      <div class="panel">
+        <div class="panel-head">
+          <h2>销售额前十的商品</h2>
+          <form class="q-form" data-query="Q3"><button type="submit">刷新</button></form>
+        </div>
+        <div class="result" data-result="Q3"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <h2>按名称前缀搜索</h2>
+          <form class="q-form" data-query="Q5">
+            <label>名称开头 <input type="text" name="prefix" value="Prime A" required></label>
+            <button type="submit">搜索</button>
+          </form>
+        </div>
+        <p class="hint">输入名称开头即可，页面会自动补上 <code>%</code>，走 <code>ix_items_name</code> 前缀索引。</p>
+        <div class="result" data-result="Q5"></div>
+      </div>
+    </section>
+
+    <!-- 订单 -->
+    <section id="view-orders" class="view" data-title="订单" hidden>
+      <h1>订单</h1>
+      <div class="panel">
+        <div class="panel-head">
+          <h2>客户最近 20 笔订单</h2>
+          <form class="q-form" data-query="Q4">
+            <label>客户 ID <input type="number" name="buyer_id" min="1" value="7" required></label>
+            <button type="submit">查询</button>
+          </form>
+        </div>
+        <div class="result" data-result="Q4"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <h2>按状态看近期订单</h2>
+          <form class="q-form" data-query="Q7">
+            <label>状态
+              <select name="state">
+                <option value="placed">placed 已下单</option>
+                <option value="paid">paid 已付款</option>
+                <option value="shipped">shipped 已发货</option>
+                <option value="closed">closed 已完成</option>
+                <option value="void">void 已作废</option>
+              </select>
+            </label>
+            <label>起始时间 <input type="datetime-local" name="start_date" value="2026-11-19T00:00"></label>
+            <button type="submit">查询</button>
+          </form>
+        </div>
+        <div class="result" data-result="Q7"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <h2>某仓近期发货订单</h2>
+          <form class="q-form" data-query="Q8">
+            <label>仓库 ID <input type="number" name="depot_id" min="1" value="2" required></label>
+            <label>起始时间 <input type="datetime-local" name="start_date" value="2026-11-19T00:00"></label>
+            <button type="submit">查询</button>
+          </form>
+        </div>
+        <div class="result" data-result="Q8"></div>
+      </div>
+    </section>
+
+    <!-- 库存 -->
+    <section id="view-stock" class="view" data-title="库存" hidden>
+      <h1>库存</h1>
+      <p class="lede">库存按（仓库, 商品）计，同一商品可以分布在多个仓。</p>
+      <div class="panel">
+        <div class="panel-head">
+          <h2>低库存预警</h2>
+          <form class="q-form" data-query="V1"><button type="submit">刷新</button></form>
+        </div>
+        <p class="hint">刻度条表示现有库存占补货点的比例，越短越该补货。</p>
+        <div class="result" data-result="V1"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <h2>各仓库存货值</h2>
+          <form class="q-form" data-query="V2"><button type="submit">刷新</button></form>
+        </div>
+        <div class="result" data-result="V2"></div>
+      </div>
+    </section>
+
+    <!-- 下单 -->
+    <section id="view-checkout" class="view" data-title="下单" hidden>
+      <h1>下单</h1>
+      <p class="lede">一次下单是一个数据库事务：锁定库存行、扣减、写订单和订单行，任一步失败全部回滚。</p>
+      <div class="panel">
+        <form id="order-form" class="order-form">
+          <div class="order-meta">
+            <label>客户 ID <input type="number" name="buyer_id" min="1" value="7" required></label>
+            <label>发货仓 ID <input type="number" name="fulfilled_by" min="1" value="2" required></label>
+          </div>
+          <table class="lines">
+            <thead><tr><th>商品 ID</th><th>数量</th><th><span class="sr">操作</span></th></tr></thead>
+            <tbody id="order-lines"></tbody>
+          </table>
+          <button type="button" id="add-line" class="ghost">添加一行</button>
+          <div class="idem">
+            <label for="idem-key">幂等键 Idempotency-Key</label>
+            <div class="idem-row">
+              <input id="idem-key" spellcheck="false">
+              <button type="button" id="new-key" class="ghost">换一个</button>
+            </div>
+            <p class="hint">同一个键重复提交，后端只会建一笔订单。用“再次提交同一请求”可以演示这一点。</p>
+          </div>
+          <div class="order-actions">
+            <button type="submit" id="submit-order">提交订单</button>
+            <button type="button" id="resubmit-order" class="ghost" disabled>再次提交同一请求</button>
+          </div>
+        </form>
+        <ol id="order-log" class="order-log" aria-live="polite"></ol>
+      </div>
+    </section>
+
+    <!-- 审计 -->
+    <section id="view-audit" class="view" data-title="登录审计" hidden>
+      <h1>登录审计</h1>
+      <div class="panel">
+        <div class="panel-head">
+          <h2>员工登录记录</h2>
+          <form class="q-form" data-query="Q6">
+            <label>员工 ID <input type="number" name="staff_id" min="1" value="3" required></label>
+            <label>起始时间 <input type="datetime-local" name="start_date" value="2026-10-01T00:00"></label>
+            <button type="submit">查询</button>
+          </form>
+        </div>
+        <div class="result" data-result="Q6"></div>
+      </div>
+    </section>
+
+    <!-- 索引对比 -->
+    <section id="view-perf" class="view" data-title="索引对比" hidden>
+      <h1>加索引前后的查询耗时</h1>
+      <p class="lede">数据库层实测中位数（预热 1 次后取 5 次中位数），不是 API 层耗时。</p>
+      <div class="panel">
+        <div class="panel-head">
+          <h2 id="perf-title">各查询耗时</h2>
+          <div class="seg" role="radiogroup" aria-label="数据规模" id="perf-scale">
+            <button type="button" role="radio" data-scale="small">1 万行</button>
+            <button type="button" role="radio" data-scale="medium">10 万行</button>
+            <button type="button" role="radio" data-scale="large" aria-checked="true">100 万行</button>
+          </div>
+        </div>
+        <div id="perf-chart" class="chart"></div>
+        <div id="perf-table"></div>
+        <p class="source" id="perf-source"></p>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script src="js/bench_data.js"></script>
+<script src="js/api.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+{
+  "measured_on": "2026-11-27T23:58:26",
+  "mysql_version": "8.0.28",
+  "innodb_buffer_pool_mb": 512,
+  "transaction_isolation": "REPEATABLE-READ",
+  "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+  "os": "Darwin 25.6.0 (arm64)",
+  "cpu": "Apple M4",
+  "python": "3.12.14",
+  "packages": {
+    "fastapi": "0.165.0",
+    "uvicorn": "0.54.0",
+    "pymysql": "2.2.8",
+    "pydantic": "2.14.4"
+  },
+  "uvicorn_workers": 1,
+  "api_runs_per_endpoint": 30,
+  "db_runs_per_query": 5,
+  "client_and_server": "same host, loopback 127.0.0.1",
+  "scales": {
+    "small": {
+      "load_seconds": 0.2,
+      "violations": {
+        "bad_line_total": 0,
+        "bad_qty": 0,
+        "negative_stock": 0,
+        "time_travel_orders": 0,
+        "dup_lines": 0,
+        "orphan_lines": 0,
+        "untrimmed_names": 0
+      },
+      "row_counts": {
+        "depots": 4,
+        "staff_accounts": 12,
+        "session_audit": 300,
+        "vendors": 60,
+        "item_categories": 12,
+        "buyers": 800,
+        "items": 1000,
+        "stock_levels": 1270,
+        "sale_orders": 4000,
+        "sale_lines": 10000
+      }
+    },
+    "medium": {
+      "load_seconds": 0.8,
+      "violations": {
+        "bad_line_total": 0,
+        "bad_qty": 0,
+        "negative_stock": 0,
+        "time_travel_orders": 0,
+        "dup_lines": 0,
+        "orphan_lines": 0,
+        "untrimmed_names": 0
+      },
+      "row_counts": {
+        "depots": 6,
+        "staff_accounts": 30,
+        "session_audit": 1200,
+        "vendors": 150,
+        "item_categories": 12,
+        "buyers": 6000,
+        "items": 5000,
+        "stock_levels": 6414,
+        "sale_orders": 40000,
+        "sale_lines": 100000
+      }
+    },
+    "large": {
+      "load_seconds": 6.1,
+      "violations": {
+        "bad_line_total": 0,
+        "bad_qty": 0,
+        "negative_stock": 0,
+        "time_travel_orders": 0,
+        "dup_lines": 0,
+        "orphan_lines": 0,
+        "untrimmed_names": 0
+      },
+      "row_counts": {
+        "depots": 8,
+        "staff_accounts": 60,
+        "session_audit": 3600,
+        "vendors": 400,
+        "item_categories": 12,
+        "buyers": 50000,
+        "items": 20000,
+        "stock_levels": 26148,
+        "sale_orders": 400000,
+        "sale_lines": 1000000
+      }
+    }
+  }
+}

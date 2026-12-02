@@ -1,0 +1,6 @@
+measured_at,scale,component,runs,median_ms,p95_ms
+2026-11-27T23:59:24,large,GET /health（不访问数据库）,200,0.33,0.40
+2026-11-27T23:59:25,large,pymysql 建连 + 关闭,200,4.43,5.42
+2026-11-27T23:59:26,large,建连 + Q7 + 回滚关闭,200,4.81,5.21
+2026-11-27T23:59:26,large,Q7，复用已有连接,200,0.22,0.56
+2026-11-27T23:59:27,large,GET /orders/recent（Q7 完整 API）,200,5.34,6.76

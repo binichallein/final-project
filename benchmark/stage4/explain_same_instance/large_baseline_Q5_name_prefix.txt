@@ -1,0 +1,1 @@
+1	SIMPLE	items	None	ALL	None	None	None	None	19623	11.11	Using where

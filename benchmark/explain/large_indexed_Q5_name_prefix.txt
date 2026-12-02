@@ -1,0 +1,1 @@
+1	SIMPLE	items	None	range	ix_items_name	ix_items_name	642	None	159	100.0	Using index condition

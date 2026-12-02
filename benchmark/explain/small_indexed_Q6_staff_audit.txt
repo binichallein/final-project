@@ -1,0 +1,1 @@
+1	SIMPLE	session_audit	None	range	ix_audit_staff_time	ix_audit_staff_time	9	None	9	100.0	Using index condition
