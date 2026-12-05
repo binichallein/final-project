@@ -7,8 +7,8 @@
 | 项目 | 链接 |
 |---|---|
 | 代码仓库 | https://github.com/binichallein/final-project |
-| 书面报告 | 定稿后放在 `docs/report/`，链接在此填入 |
-| 视频演示 | 第五阶段上传网盘后在此填入 |
+| 书面报告 | [docs/report/DepotSales-report.pdf](docs/report/DepotSales-report.pdf)（仓库版去掉了学号） |
+| 视频演示 | https://drive.google.com/file/d/1RtJUnjmtRbuQSNsy89z5OsovIkrzRpEI/view |
 
 ## 依赖
 
